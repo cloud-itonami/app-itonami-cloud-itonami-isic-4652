@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-465-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4652",
+  "ontologySha256": "c59626bacf4bed93c32f71032352e8081c0fa10747bf3f7e1231aeee92d1050f",
+  "ontologyMetadataSha256": "af71dea33d02bde658806f0b8054fd78039eca7563d7f7ae344fb3e7d3a8a901",
+  "sdkTreeSha256": "326c3e9a463d22078011aa0099fb19d7ce3796c382f6e634c0d5cd2527aba4a4",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2f69bc8f5e7321cab2fd3504dcd14ee8ebcc071da5de0937a24fcf278467bc39"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d7c31aede66b0dbd958413155d7399e8dc3a80c51a653f6cf0be0dad060e8654"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4741d9044dc6b20c4896d1ebad2f1edaaaca153bb2a72a9378f6472f7da324f1"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchEquipmentShipment.ts",
+      "sha256": "ac8b541f070d8c1cfb6b5253b7fcb838d4f3e307bfd650a10f0aee09e8cb8e8e"
+    },
+    {
+      "path": "sdk/ontology/actions/haltSupplyChainGovernor.ts",
+      "sha256": "2c5e46a6af183c22c70b3906c70df8c4d24a8ee24b230cf16e91e73ae3e9fa8c"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeEquipmentOrder.ts",
+      "sha256": "a234049883c8af04a9f8d13cc2a8c307cb0edd849e080d460b872061cbe7c504"
+    },
+    {
+      "path": "sdk/ontology/actions/runRegulatoryVerification.ts",
+      "sha256": "b8ca7d3b5ad15ec05fbf230f1a6e8b3abbebc3fd77ea6e058833019ee28b3c4d"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoiceRecord.ts",
+      "sha256": "4b9f3ba6bc9b9f8e7aadcc4535e5f61c64409788fe298266ba6c0e2ad962d2d8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "70d4fb9b7906e54b937d43e6f1af26265ea107efe1e73b174eff3d820da5bc38"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5e5cd6e752b7159ae5d5e38ee7062013895afc015fe3f2bf3136af7b08dc9806"
+    },
+    {
+      "path": "sdk/ontology/objects/CounterpartyEntity.ts",
+      "sha256": "d127b87222bef2d8213c991bbe3b3d45a1d93b9a665813e95f01385a8a7bfce7"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentDispatch.ts",
+      "sha256": "f98407653c3406c02e9d5379031593bf4246e21b7b5e572283b5303bc6006ba6"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentOrder.ts",
+      "sha256": "909e3662ed351815aae74477dbc64e8b73606e0ab9f430b08985c3f1970097b8"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "5fd980b6923670015fe67ad10bf0a06b2a9a6150f425f5ca7a8f65bff512c47d"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryVerification.ts",
+      "sha256": "705344cab9c3d8d8bdd8010996598c961f921e3febc1aecbf0cc37c3952d99f0"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyChainGovernor.ts",
+      "sha256": "33c9b6d2c149fb30980c421b4b3e2fc52d4411c9effdc1af315c8e14b3aec19c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
