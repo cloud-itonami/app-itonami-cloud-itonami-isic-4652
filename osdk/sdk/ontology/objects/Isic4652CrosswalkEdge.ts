@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CounterpartyEntity } from './CounterpartyEntity.js';
-import type { RegulatoryVerification } from './RegulatoryVerification.js';
-import type { EquipmentDispatch } from './EquipmentDispatch.js';
-import type { SupplyChainGovernor } from './SupplyChainGovernor.js';
+import type { Isic4652ConceptNode } from './Isic4652ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentOrder {
+export namespace Isic4652CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isUrgent'
-    | 'orderNumber'
-    | 'placedAt'
-    | 'requestedQuantity'
-    | 'totalAmount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatches: EquipmentDispatch.ObjectSet;
-    readonly governor: $SingleLinkAccessor<SupplyChainGovernor>;
-    readonly orders: CounterpartyEntity.ObjectSet;
-    readonly verifications: RegulatoryVerification.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4652ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace EquipmentOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +82,33 @@ export namespace EquipmentOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'MappingRelation'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly placedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedQuantity'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requestedQuantity: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmount'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace EquipmentOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentOrder, EquipmentOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4652CrosswalkEdge, Isic4652CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentOrder.Props = keyof EquipmentOrder.Props,
-  > = $Osdk.Instance<EquipmentOrder, OPTIONS, K>;
+    K extends keyof Isic4652CrosswalkEdge.Props = keyof Isic4652CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4652CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentOrder.Props = keyof EquipmentOrder.Props,
+    K extends keyof Isic4652CrosswalkEdge.Props = keyof Isic4652CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentOrder extends $ObjectTypeDefinition {
+export interface Isic4652CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4652CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentOrder.ObjectSet;
-    props: EquipmentOrder.Props;
-    linksType: EquipmentOrder.Links;
-    strictProps: EquipmentOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EquipmentOrder';
-    description: 'A purchase order for telecom or networking equipment placed by a counterparty.';
-    displayName: 'Equipment Order';
+    objectSet: Isic4652CrosswalkEdge.ObjectSet;
+    props: Isic4652CrosswalkEdge.Props;
+    linksType: Isic4652CrosswalkEdge.Links;
+    strictProps: Isic4652CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4652CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4652 concepts to external registries.';
+    displayName: 'ISIC-4652 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +160,30 @@ export interface EquipmentOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatches: $ObjectMetadata.Link<EquipmentDispatch, true>;
-      governor: $ObjectMetadata.Link<SupplyChainGovernor, false>;
-      orders: $ObjectMetadata.Link<CounterpartyEntity, true>;
-      verifications: $ObjectMetadata.Link<RegulatoryVerification, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4652ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface EquipmentOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,33 @@ export interface EquipmentOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'MappingRelation'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      placedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedQuantity'
+       *   display name: 'TargetConceptCode'
        */
-      requestedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmount'
+       *   display name: 'TargetSchemeCode'
        */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface EquipmentOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentOrder';
+    rid: 'ri.Isic4652CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentOrder = {
+export const Isic4652CrosswalkEdge = {
   type: 'object',
-  apiName: 'EquipmentOrder',
+  apiName: 'Isic4652CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentOrder',
+    rid: 'ri.Isic4652CrosswalkEdge',
   },
-} satisfies EquipmentOrder & { internalDoNotUseMetadata: { rid: string } } as EquipmentOrder;
+} satisfies Isic4652CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4652CrosswalkEdge;
