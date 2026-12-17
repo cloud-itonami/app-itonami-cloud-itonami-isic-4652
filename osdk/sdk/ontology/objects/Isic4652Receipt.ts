@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EquipmentOrder } from './EquipmentOrder.js';
-import type { InvoiceSettlement } from './InvoiceSettlement.js';
+import type { Isic4652SchemeEntry } from './Isic4652SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentDispatch {
+export namespace Isic4652Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchedAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'shippedQuantity'
-    | 'trackingNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'warehouseZone';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly dispatch: $SingleLinkAccessor<EquipmentOrder>;
-    readonly settlements: InvoiceSettlement.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4652SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace EquipmentDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,21 +70,39 @@ export namespace EquipmentDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippedQuantity'
+     *   display name: 'ReceiptId'
      */
-    readonly shippedQuantity: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TrackingNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trackingNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace EquipmentDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'WarehouseZone'
+     *   display name: 'VerifiedAt'
      */
-    readonly warehouseZone: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentDispatch, EquipmentDispatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4652Receipt, Isic4652Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentDispatch.Props = keyof EquipmentDispatch.Props,
-  > = $Osdk.Instance<EquipmentDispatch, OPTIONS, K>;
+    K extends keyof Isic4652Receipt.Props = keyof Isic4652Receipt.Props,
+  > = $Osdk.Instance<Isic4652Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentDispatch.Props = keyof EquipmentDispatch.Props,
+    K extends keyof Isic4652Receipt.Props = keyof Isic4652Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentDispatch extends $ObjectTypeDefinition {
+export interface Isic4652Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentDispatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4652Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentDispatch.ObjectSet;
-    props: EquipmentDispatch.Props;
-    linksType: EquipmentDispatch.Links;
-    strictProps: EquipmentDispatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EquipmentDispatch';
-    description: 'A physical shipment record for dispatched telecom or networking equipment.';
-    displayName: 'Equipment Dispatch';
+    objectSet: Isic4652Receipt.ObjectSet;
+    props: Isic4652Receipt.Props;
+    linksType: Isic4652Receipt.Links;
+    strictProps: Isic4652Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4652Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4652.';
+    displayName: 'ISIC-4652 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface EquipmentDispatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatch: $ObjectMetadata.Link<EquipmentOrder, false>;
-      settlements: $ObjectMetadata.Link<InvoiceSettlement, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4652SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface EquipmentDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +205,39 @@ export interface EquipmentDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippedQuantity'
+       *   display name: 'ReceiptId'
        */
-      shippedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackingNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      trackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface EquipmentDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WarehouseZone'
+       *   display name: 'VerifiedAt'
        */
-      warehouseZone: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentDispatch';
+    rid: 'ri.Isic4652Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentDispatch = {
+export const Isic4652Receipt = {
   type: 'object',
-  apiName: 'EquipmentDispatch',
+  apiName: 'Isic4652Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentDispatch',
+    rid: 'ri.Isic4652Receipt',
   },
-} satisfies EquipmentDispatch & { internalDoNotUseMetadata: { rid: string } } as EquipmentDispatch;
+} satisfies Isic4652Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4652Receipt;
